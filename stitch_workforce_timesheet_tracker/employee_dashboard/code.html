@@ -1,0 +1,452 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BroTime - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Manrope:wght@400;500;700&amp;family=Fira+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#7bd0ff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-tint": "#bec6e0",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-primary-container": "#798098",
+                        "on-surface-variant": "#c6c6cd",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "on-tertiary-container": "#738296",
+                        "on-tertiary": "#233143",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "on-primary": "#283044",
+                        "inverse-primary": "#565e74",
+                        "surface-container": "#1f1f21",
+                        "on-secondary-container": "#00374d",
+                        "on-tertiary-fixed-variant": "#39485a",
+                        "surface-container-low": "#1b1b1d",
+                        "tertiary-fixed-dim": "#b9c8de",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#d4e4fa",
+                        "inverse-on-surface": "#303032",
+                        "outline": "#909097",
+                        "primary-fixed": "#dae2fd",
+                        "error-container": "#93000a",
+                        "primary": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#39393b",
+                        "outline-variant": "#45464d",
+                        "on-surface": "#e4e2e4",
+                        "on-secondary-fixed": "#001e2c",
+                        "tertiary-container": "#081828",
+                        "inverse-surface": "#e4e2e4",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-dim": "#131315",
+                        "surface-container-highest": "#353436",
+                        "on-secondary": "#00354a",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#c4e7ff",
+                        "on-tertiary-fixed": "#0d1c2d",
+                        "surface-container-high": "#2a2a2b",
+                        "background": "#131315",
+                        "on-background": "#e4e2e4",
+                        "secondary-container": "#00a6e0",
+                        "primary-container": "#0f172a",
+                        "surface": "#131315",
+                        "tertiary": "#b9c8de",
+                        "surface-variant": "#353436"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "section-gap": "48px",
+                        "breakpoint-tablet": "1024px",
+                        "container-padding": "32px",
+                        "max-content-width": "1440px",
+                        "stack-gap": "16px",
+                        "breakpoint-mobile": "600px",
+                        "table-cell-padding": "16px 24px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["Fira Mono", "monospace"],
+                        "headline-sm": ["Hanken Grotesk", "sans-serif"],
+                        "body-md": ["Manrope", "sans-serif"],
+                        "body-sm": ["Manrope", "sans-serif"],
+                        "headline-md": ["Hanken Grotesk", "sans-serif"],
+                        "display-lg": ["Hanken Grotesk", "sans-serif"],
+                        "label-caps": ["Manrope", "sans-serif"],
+                        "body-lg": ["Manrope", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["14px", { "lineHeight": "1.0", "fontWeight": "500" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Styles for Data Elements */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(144, 144, 151, 0.1);
+        }
+        
+        .table-row-hover:hover {
+            background-color: #1E293B;
+        }
+
+        /* Input styling overrides */
+        input[type="text"], input[type="number"], select {
+            background-color: #020617 !important;
+            border-color: #45464d !important;
+            color: #e4e2e4 !important;
+        }
+        input[type="text"]:focus, input[type="number"]:focus, select:focus {
+            border-color: #7bd0ff !important;
+            box-shadow: 0 0 0 1px #7bd0ff !important;
+        }
+        
+        /* Custom Scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131315; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353436; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #45464d; 
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Desktop/Tablet) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container dark:bg-surface-container py-unit px-4 z-40 border-r border-outline-variant shadow-none">
+<!-- Brand/Header -->
+<div class="flex items-center gap-3 mb-8 px-2 py-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface leading-none">BroTime</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">BroTime Management System</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-1 flex-grow">
+<!-- Active: Dashboard -->
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim font-bold active:scale-95 duration-200 bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-body-md text-body-md">Timesheets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-body-md text-body-md">Approvals</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+<!-- Bottom User/CTA area -->
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<button class="w-full h-10 bg-secondary text-on-secondary-fixed font-label-caps text-label-caps rounded flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                Log Hours
+            </button>
+<div class="flex items-center gap-3 mt-4 px-2 py-2">
+<img alt="User profile photo" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a corporate employee in a dimly lit office environment, wearing business casual attire, warm lighting, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3xI4OBER3CKLdsKRbgIT21H89FpEc2Lt-iJDo71TOLTvuCDuQ24pM5XYbpw_cuClSqaGil4O-ESfP8dsrNxArJvz8HWB9S2jNDKSVtj-7-AMYgYFSKI6Qbjbd7GzX4lrY14b_aq-VnnNEXwh2Y2PX1fQamLNOUAs94Y9DjfB8uhrZvPsytWG88U8_SROaU0iPDMZ1iiBJlDEi1XDCdIEVrvyawJfAa3EROu2PjcTQrp-JjVLsIa8sWg">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Alex Mercer</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">Senior Engineer</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen bg-[#020617]">
+<!-- TopNavBar (Docked Desktop) -->
+<header class="hidden md:flex docked full-width top-0 sticky bg-surface dark:bg-surface border-b border-outline-variant shadow-none justify-between items-center h-16 px-container-padding z-30">
+<!-- Search (Search Bar: on_left) -->
+<div class="flex-1 max-w-md relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-[#020617] border-outline-variant text-on-surface font-body-sm text-body-sm rounded h-9 pl-9 pr-4 focus:ring-1 focus:ring-secondary focus:border-secondary transition-colors placeholder:text-on-surface-variant/50" placeholder="Search projects, tasks..." type="text">
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors active:opacity-80 p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors active:opacity-80 p-2 rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<img alt="Current user avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant cursor-pointer hover:ring-2 ring-secondary transition-all" data-alt="A professional headshot of a corporate employee in a dimly lit office environment, wearing business casual attire, warm lighting, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUlgjAzGEtHlOr4jYmxMpaDM4UZ2l5tpS55wk82aPWu4AJz2OPPuxithdqmEb7dBwkmfL1zyJTPtgrVF-bvIPIRvuzP2OnuMXoSvRmQPiUKOMAIjqFand9tXIc7f2wrDLkC9BIep6Awm9qA4E52Uza7QBf9wVmYCxGs2_XymV74xqeKv-S9w7P67yzaM3oubAxKqslKL4msB3aR1PwWmOPrmwoeYymmvMkQMU_as0C_XXvTNKNUHgQBg">
+</div>
+</header>
+<!-- Mobile Header (Visible only on mobile) -->
+<header class="md:hidden flex items-center justify-between p-4 bg-surface border-b border-outline-variant sticky top-0 z-30">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">BroTime</h1>
+<img alt="Current user avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a corporate employee in a dimly lit office environment, wearing business casual attire, warm lighting, highly detailed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDre2UtIFX2P276Vqypuats6-L5DLUZfNvukMrmk1rW0TPkjIm8tzqDip-nMSy6yvW0GBX8lDBqvYvnyf3eoPVBXmol9lRym3FecyCL-zb7CgArEI92KTBuUdaklJh3tg6RHSrFByAsxO9F_eBWbKUBbKhhNXVDCxOnO_hhYcO2lwCfxULkIWrAzjEwS_Xf4_yHWUbbG8zkRUUtfzcfQ8olJunJm7rsXdG_SCrXEsWrpWLAEJ2NMJx65w">
+</header>
+<!-- Dashboard Content -->
+<div class="p-4 md:p-container-padding flex-1 max-w-max-content-width mx-auto w-full flex flex-col gap-section-gap">
+<!-- Page Header & Key Metrics (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-stack-gap md:gap-6">
+<!-- Welcome/Primary Metric -->
+<div class="md:col-span-8 bg-[#0F172A] rounded-xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden border border-outline-variant/30">
+<!-- Decorative subtle gradient -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-2">Weekly Summary</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">You are on track to meet your billable hours target for this period. Ensure all Friday logs are submitted by 5 PM.</p>
+</div>
+<div class="mt-8 flex items-end gap-6 relative z-10">
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">TOTAL HOURS</span>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg font-bold text-on-surface">32.5</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">/ 40h</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="flex-1 max-w-xs mb-3">
+<div class="flex justify-between mb-2">
+<span class="font-label-caps text-label-caps text-secondary">81% Complete</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">7.5h remaining</span>
+</div>
+<div class="h-1.5 w-full bg-[#020617] rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 81%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Card -->
+<div class="md:col-span-4 bg-[#0F172A] rounded-xl p-6 flex flex-col justify-center items-center text-center border border-outline-variant/30 relative group overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-4 relative z-10">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mb-2 relative z-10">Log Time</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 relative z-10">Enter your hours for today's tasks.</p>
+<button class="w-full h-10 bg-secondary text-on-secondary-fixed font-label-caps text-label-caps rounded flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors relative z-10 shadow-[0_0_15px_rgba(123,208,255,0.2)]">
+                        Quick Entry
+                    </button>
+</div>
+</section>
+<!-- Main Data Section: Timesheet Grid & Recent -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-stack-gap md:gap-6">
+<!-- Daily Grid (Takes up 2/3 on desktop) -->
+<div class="lg:col-span-2 bg-[#0F172A] rounded-xl border border-outline-variant/30 flex flex-col overflow-hidden">
+<div class="p-6 border-b border-outline-variant/50 flex justify-between items-center">
+<div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Current Week</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Oct 16 - Oct 20, 2023</p>
+</div>
+<div class="flex gap-2">
+<button class="h-8 px-3 border border-outline-variant rounded text-on-surface-variant font-label-caps text-label-caps hover:text-on-surface hover:border-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="h-8 px-3 border border-outline-variant rounded text-on-surface-variant font-label-caps text-label-caps hover:text-on-surface hover:border-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 bg-[#020617]/50">
+<th class="p-table-cell-padding font-label-caps text-label-caps text-on-surface-variant font-medium">PROJECT / TASK</th>
+<th class="p-table-cell-padding font-label-caps text-label-caps text-on-surface-variant font-medium text-center w-16">MON</th>
+<th class="p-table-cell-padding font-label-caps text-label-caps text-on-surface-variant font-medium text-center w-16">TUE</th>
+<th class="p-table-cell-padding font-label-caps text-label-caps text-on-surface-variant font-medium text-center w-16">WED</th>
+<th class="p-table-cell-padding font-label-caps text-label-caps text-on-surface-variant font-medium text-center w-16 bg-surface-container-high/30 text-secondary">THU</th>
+<th class="p-table-cell-padding font-label-caps text-label-caps text-on-surface-variant font-medium text-center w-16">FRI</th>
+<th class="p-table-cell-padding font-label-caps text-label-caps text-on-surface-variant font-medium text-right">TOTAL</th>
+</tr>
+</thead>
+<tbody class="font-data-mono text-data-mono text-on-surface">
+<!-- Row 1 -->
+<tr class="border-b border-outline-variant/10 table-row-hover transition-colors">
+<td class="p-table-cell-padding">
+<div class="font-body-md text-body-md font-medium text-on-surface mb-1">Project Phoenix</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] uppercase tracking-wider text-tertiary px-1.5 py-0.5 border border-tertiary/30 rounded">Design</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-[200px]">UI System Architecture</span>
+</div>
+</td>
+<td class="p-table-cell-padding text-center">4.0</td>
+<td class="p-table-cell-padding text-center">4.0</td>
+<td class="p-table-cell-padding text-center">2.5</td>
+<td class="p-table-cell-padding text-center bg-surface-container-high/30">
+<input class="w-12 h-8 text-center rounded border-none bg-[#020617] text-secondary font-data-mono focus:ring-1 focus:ring-secondary m-0 p-0" type="text" value="3.5">
+</td>
+<td class="p-table-cell-padding text-center text-on-surface-variant/50">-</td>
+<td class="p-table-cell-padding text-right font-bold text-secondary">14.0</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-outline-variant/10 table-row-hover transition-colors">
+<td class="p-table-cell-padding">
+<div class="font-body-md text-body-md font-medium text-on-surface mb-1">Acme Corp Portal</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] uppercase tracking-wider text-tertiary px-1.5 py-0.5 border border-tertiary/30 rounded">Dev</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-[200px]">API Integration</span>
+</div>
+</td>
+<td class="p-table-cell-padding text-center">4.0</td>
+<td class="p-table-cell-padding text-center">4.0</td>
+<td class="p-table-cell-padding text-center">5.5</td>
+<td class="p-table-cell-padding text-center bg-surface-container-high/30">
+<input class="w-12 h-8 text-center rounded border-none bg-[#020617] text-secondary font-data-mono focus:ring-1 focus:ring-secondary m-0 p-0" type="text" value="4.0">
+</td>
+<td class="p-table-cell-padding text-center text-on-surface-variant/50">-</td>
+<td class="p-table-cell-padding text-right font-bold text-secondary">17.5</td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row-hover transition-colors">
+<td class="p-table-cell-padding">
+<div class="font-body-md text-body-md font-medium text-on-surface mb-1">Internal Admin</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] uppercase tracking-wider text-tertiary px-1.5 py-0.5 border border-tertiary/30 rounded">Meeting</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-[200px]">Weekly Sync</span>
+</div>
+</td>
+<td class="p-table-cell-padding text-center text-on-surface-variant/50">-</td>
+<td class="p-table-cell-padding text-center text-on-surface-variant/50">-</td>
+<td class="p-table-cell-padding text-center">1.0</td>
+<td class="p-table-cell-padding text-center bg-surface-container-high/30 text-on-surface-variant/50">-</td>
+<td class="p-table-cell-padding text-center text-on-surface-variant/50">-</td>
+<td class="p-table-cell-padding text-right font-bold text-secondary">1.0</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-[#020617] border-t border-outline-variant">
+<td class="p-table-cell-padding font-label-caps text-label-caps text-on-surface-variant text-right">DAILY TOTALS</td>
+<td class="p-table-cell-padding text-center font-data-mono text-data-mono text-on-surface">8.0</td>
+<td class="p-table-cell-padding text-center font-data-mono text-data-mono text-on-surface">8.0</td>
+<td class="p-table-cell-padding text-center font-data-mono text-data-mono text-on-surface">9.0</td>
+<td class="p-table-cell-padding text-center font-data-mono text-data-mono text-secondary bg-surface-container-high/30">7.5</td>
+<td class="p-table-cell-padding text-center font-data-mono text-data-mono text-on-surface-variant/50">0.0</td>
+<td class="p-table-cell-padding text-right font-data-mono text-data-mono font-bold text-on-surface">32.5</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Recent Submissions Sidebar -->
+<div class="bg-[#0F172A] rounded-xl border border-outline-variant/30 flex flex-col overflow-hidden">
+<div class="p-6 border-b border-outline-variant/50">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Recent Submissions</h3>
+</div>
+<div class="flex-1 p-2 overflow-y-auto">
+<!-- Submission Item: Approved -->
+<div class="p-4 rounded-lg hover:bg-[#1E293B] transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30 flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-body-md text-body-md font-medium text-on-surface block">Week Oct 09 - 13</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">42.0 Total Hours</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#0f2922] text-[#4ade80] border border-[#4ade80]/20 font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                    APPROVED
+                                </span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant/70 uppercase">Submitted on Oct 13</span>
+</div>
+<!-- Submission Item: Pending -->
+<div class="p-4 rounded-lg hover:bg-[#1E293B] transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30 flex flex-col gap-2 mt-1">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-body-md text-body-md font-medium text-on-surface block">Project Phoenix OT</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">4.0 Overtime Hours</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#2a1f0c] text-[#facc15] border border-[#facc15]/20 font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-[12px]">pending</span>
+                                    PENDING
+                                </span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant/70 uppercase">Submitted on Oct 16</span>
+</div>
+<!-- Submission Item: Approved -->
+<div class="p-4 rounded-lg hover:bg-[#1E293B] transition-colors cursor-pointer border border-transparent hover:border-outline-variant/30 flex flex-col gap-2 mt-1">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-body-md text-body-md font-medium text-on-surface block">Week Oct 02 - 06</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">40.0 Total Hours</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#0f2922] text-[#4ade80] border border-[#4ade80]/20 font-label-caps text-[10px]">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                    APPROVED
+                                </span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant/70 uppercase">Submitted on Oct 06</span>
+</div>
+</div>
+<div class="p-4 border-t border-outline-variant/50">
+<button class="w-full h-10 border border-outline-variant text-on-surface font-label-caps text-label-caps rounded flex items-center justify-center hover:bg-surface-container-high transition-colors">
+                            View All History
+                        </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden flex justify-around items-center h-16 bg-surface border-t border-outline-variant pb-safe z-40 fixed bottom-0 w-full shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
+<a class="flex flex-col items-center justify-center w-full h-full text-secondary" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-caps text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">schedule</span>
+<span class="font-label-caps text-[10px]">Timesheets</span>
+</a>
+<!-- FAB embedded in mobile nav -->
+<div class="relative -top-5">
+<button class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center shadow-lg text-on-secondary-fixed active:scale-95 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="font-label-caps text-[10px]">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-surface-variant" href="#">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="font-label-caps text-[10px]">Settings</span>
+</a>
+</nav>
+
+
+</body></html>

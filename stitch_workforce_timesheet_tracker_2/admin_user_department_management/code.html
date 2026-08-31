@@ -1,0 +1,331 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BroTime - Add Users &amp; Departments</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#00354a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#39485a",
+                        "inverse-on-surface": "#303032",
+                        "surface-tint": "#bec6e0",
+                        "secondary-fixed": "#c4e7ff",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "on-tertiary": "#233143",
+                        "on-surface-variant": "#c6c6cd",
+                        "outline": "#909097",
+                        "on-secondary-fixed": "#001e2c",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container": "#1f1f21",
+                        "inverse-primary": "#565e74",
+                        "on-secondary-container": "#00374d",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#39393b",
+                        "on-primary-container": "#798098",
+                        "secondary-container": "#00a6e0",
+                        "inverse-surface": "#e4e2e4",
+                        "tertiary": "#b9c8de",
+                        "tertiary-container": "#081828",
+                        "tertiary-fixed": "#d4e4fa",
+                        "surface-dim": "#131315",
+                        "on-tertiary-container": "#738296",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-container-lowest": "#0e0e10",
+                        "outline-variant": "#45464d",
+                        "surface-container-low": "#1b1b1d",
+                        "tertiary-fixed-dim": "#b9c8de",
+                        "on-primary": "#283044",
+                        "surface-container-highest": "#353436",
+                        "on-background": "#e4e2e4",
+                        "on-tertiary-fixed": "#0d1c2d",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-variant": "#353436",
+                        "primary-fixed": "#dae2fd",
+                        "on-error": "#690005",
+                        "surface": "#131315",
+                        "on-surface": "#e4e2e4",
+                        "secondary": "#7bd0ff",
+                        "primary-container": "#0f172a",
+                        "primary": "#bec6e0",
+                        "background": "#131315",
+                        "on-secondary-fixed-variant": "#004c69"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-content-width": "1440px",
+                        "section-gap": "48px",
+                        "unit": "8px",
+                        "container-padding": "32px",
+                        "stack-gap": "16px",
+                        "breakpoint-tablet": "1024px",
+                        "breakpoint-mobile": "600px",
+                        "table-cell-padding": "16px 24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk", "sans-serif"],
+                        "body-md": ["Manrope", "sans-serif"],
+                        "label-caps": ["Manrope", "sans-serif"],
+                        "data-mono": ["monospace"],
+                        "body-sm": ["Manrope", "sans-serif"],
+                        "headline-md": ["Hanken Grotesk", "sans-serif"],
+                        "body-lg": ["Manrope", "sans-serif"],
+                        "headline-sm": ["Hanken Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .font-display-lg { font-family: 'Hanken Grotesk', sans-serif; font-size: 48px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
+        .font-headline-md { font-family: 'Hanken Grotesk', sans-serif; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; }
+        .font-headline-sm { font-family: 'Hanken Grotesk', sans-serif; font-size: 24px; line-height: 1.3; font-weight: 600; }
+        .font-body-lg { font-family: 'Manrope', sans-serif; font-size: 18px; line-height: 1.6; font-weight: 400; }
+        .font-body-md { font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.5; font-weight: 400; }
+        .font-body-sm { font-family: 'Manrope', sans-serif; font-size: 14px; line-height: 1.4; font-weight: 400; }
+        .font-label-caps { font-family: 'Manrope', sans-serif; font-size: 12px; line-height: 1.0; letter-spacing: 0.05em; font-weight: 700; text-transform: uppercase; }
+        .font-data-mono { font-family: monospace; font-size: 14px; line-height: 1.0; font-weight: 500; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex selection:bg-secondary selection:text-on-secondary">
+<!-- SideNavBar -->
+<nav class="bg-surface-container dark:bg-surface-container h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-unit px-4 z-20 border-r border-outline-variant/30">
+<div class="flex items-center gap-3 px-2 py-4 mb-6">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container shrink-0 border border-outline/20">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="Abstract 3D geometric composition featuring dark obsidian spheres and metallic blue toruses floating in a void, sharp focus, 8k resolution, cinematic lighting, corporate premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCybBww_yVwn1NZzp1Uh-SYt14PhwA0huP-x-xN0DoG4-7-HS1YEq68So-uu-iCbXK7ekwWqA5PbBh3xmgMuBoO7u26cItX5gf0O0M_3hNYMiCttEtUF4KFBH-Iavm1lxIuR6gGW4g_nljH2Bic-lpjZXyM01K1zKvTqI70kanGEJwq6RmHKtwsKufCF1R5m0FPzICgEu17cNMAdiAz1DBz0TfXG_mggZ717S8hIFCLNcnkOm2cQwn6AA">
+</div>
+<div>
+<div class="font-headline-sm text-on-surface dark:text-on-surface font-bold">BroTime</div>
+<div class="font-label-caps text-on-surface-variant">Management System</div>
+</div>
+</div>
+<button class="bg-secondary text-on-secondary hover:bg-secondary-fixed-dim transition-colors rounded-lg font-label-caps py-3 px-4 mb-8 flex items-center justify-center gap-2 active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            Log Hours
+        </button>
+<div class="flex flex-col gap-1 font-body-md">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="">Timesheets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="">Approvals</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container-high text-secondary dark:text-secondary-fixed-dim font-bold transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant docked full-width top-0 sticky z-10 flex justify-between items-center h-16 px-container-padding">
+<div class="flex-1 flex items-center">
+<div class="relative w-96 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-10 pr-4 font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary transition-shadow" placeholder="Search resources..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors active:opacity-80 p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors active:opacity-80 p-2 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline/30 ml-2">
+<img alt="Current user avatar" class="w-full h-full object-cover" data-alt="Professional headshot of a person with a neutral background, dramatic studio lighting, soft shadows, high resolution, corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAt5QMeR9prGyq8Q_SY9gcEBDnNWU1zTE6HoDHSWjbIcyIm9gWFCuAIFXXuaTjie48EV7kfiP3x2XXib6ygl110_ZzmIWJcopYfQ_tyH0Ma1jEXnN3ZIn-n88FDGDECtP2Ps3k3h-opeJFJsdZFbCHX7bJIhWAHgdSQ__wgzSa7TvsQDr86DAWJIokYXwQzmks_UG1us-tK7R2cJdWY1MosdbfQBkSBKfI9Ha2_mj2TyCFOQvtvickcXg">
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-container-padding max-w-[max-content-width] mx-auto w-full">
+<div class="mb-section-gap">
+<h1 class="font-headline-md text-on-surface mb-2">Organization Management</h1>
+<p class="font-body-md text-on-surface-variant">Configure users and logical departments for the BroTime system.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-gap">
+<!-- Add New User Form -->
+<section class="lg:col-span-5 bg-primary-container rounded-xl border border-outline-variant/30 p-6 flex flex-col">
+<div class="flex items-center gap-3 mb-6 border-b border-outline-variant/30 pb-4">
+<span class="material-symbols-outlined text-secondary">person_add</span>
+<h2 class="font-headline-sm text-on-surface">Add New User</h2>
+</div>
+<form class="flex-1 flex flex-col gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-on-surface-variant">Full Name</label>
+<input class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-shadow" placeholder="e.g. Jane Doe" type="text">
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-on-surface-variant">Email Address</label>
+<input class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-shadow" placeholder="jane.doe@company.com" type="email">
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-on-surface-variant">Department</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 font-body-sm text-on-surface appearance-none focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-shadow">
+<option disabled="" selected="" value="">Select Department</option>
+<option value="engineering">Engineering</option>
+<option value="design">Design</option>
+<option value="marketing">Marketing</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-on-surface-variant">Role Level</label>
+<div class="flex gap-4 mt-1">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-secondary bg-surface-container-lowest border-outline-variant focus:ring-secondary focus:ring-offset-surface" name="role" type="radio">
+<span class="font-body-sm text-on-surface">Standard</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-secondary bg-surface-container-lowest border-outline-variant focus:ring-secondary focus:ring-offset-surface" name="role" type="radio">
+<span class="font-body-sm text-on-surface">Manager</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-secondary bg-surface-container-lowest border-outline-variant focus:ring-secondary focus:ring-offset-surface" name="role" type="radio">
+<span class="font-body-sm text-on-surface">Admin</span>
+</label>
+</div>
+</div>
+<div class="mt-auto pt-6 flex justify-end gap-3">
+<button class="px-4 h-[40px] rounded-lg border border-outline-variant font-label-caps text-on-surface hover:bg-surface-container-high transition-colors" type="button">Clear</button>
+<button class="px-6 h-[40px] rounded-lg bg-secondary text-on-secondary font-label-caps hover:bg-secondary-fixed-dim transition-colors" type="button">Create User</button>
+</div>
+</form>
+</section>
+<!-- Right Column Split -->
+<div class="lg:col-span-7 flex flex-col gap-stack-gap">
+<!-- Add Department -->
+<section class="bg-surface-container rounded-xl border border-outline-variant/30 p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">domain_add</span>
+<h2 class="font-headline-sm text-on-surface">New Department</h2>
+</div>
+</div>
+<div class="flex gap-4 items-end">
+<div class="flex-1 flex flex-col gap-1.5">
+<label class="font-label-caps text-on-surface-variant">Department Name</label>
+<input class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent" placeholder="e.g. Data Science" type="text">
+</div>
+<div class="flex-1 flex flex-col gap-1.5">
+<label class="font-label-caps text-on-surface-variant">Lead Manager</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 font-body-sm text-on-surface appearance-none focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent">
+<option disabled="" selected="" value="">Assign Lead</option>
+<option>Sarah Jenkins</option>
+<option>Marcus Cole</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-sm">expand_more</span>
+</div>
+</div>
+<button class="h-[40px] px-4 rounded-lg bg-surface-container-highest border border-outline-variant font-label-caps text-on-surface hover:bg-secondary hover:text-on-secondary hover:border-transparent transition-colors whitespace-nowrap">
+                                Add Dept
+                            </button>
+</div>
+</section>
+<!-- Users / Departments Directory -->
+<section class="flex-1 bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden flex flex-col">
+<div class="flex border-b border-outline-variant/30">
+<button class="flex-1 py-3 font-label-caps text-secondary border-b-2 border-secondary bg-surface-container-highest/20">Active Users</button>
+<button class="flex-1 py-3 font-label-caps text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">Departments</button>
+</div>
+<div class="flex-1 overflow-auto p-0">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container border-b border-outline-variant/30 sticky top-0">
+<tr>
+<th class="py-3 px-6 font-label-caps text-on-surface-variant font-medium">User</th>
+<th class="py-3 px-6 font-label-caps text-on-surface-variant font-medium">Department</th>
+<th class="py-3 px-6 font-label-caps text-on-surface-variant font-medium text-right">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm">
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors group">
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary font-label-caps">AK</div>
+<div>
+<div class="text-on-surface font-medium">Alexei Karamazov</div>
+<div class="text-on-surface-variant text-xs">alexei@company.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center px-2 py-1 rounded border border-outline-variant/50 text-tertiary font-data-mono text-xs">Engineering</span>
+</td>
+<td class="py-3 px-6 text-right">
+<span class="text-secondary text-xs font-label-caps bg-secondary/10 px-2 py-1 rounded">Active</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors group">
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary font-label-caps">EL</div>
+<div>
+<div class="text-on-surface font-medium">Elena Lopez</div>
+<div class="text-on-surface-variant text-xs">elena@company.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center px-2 py-1 rounded border border-outline-variant/50 text-tertiary font-data-mono text-xs">Design</span>
+</td>
+<td class="py-3 px-6 text-right">
+<span class="text-secondary text-xs font-label-caps bg-secondary/10 px-2 py-1 rounded">Active</span>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-high transition-colors group">
+<td class="py-3 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary font-label-caps">MJ</div>
+<div>
+<div class="text-on-surface font-medium">Marcus Jenkins</div>
+<div class="text-on-surface-variant text-xs">marcus@company.com</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-6">
+<span class="inline-flex items-center px-2 py-1 rounded border border-outline-variant/50 text-tertiary font-data-mono text-xs">Marketing</span>
+</td>
+<td class="py-3 px-6 text-right">
+<span class="text-on-surface-variant text-xs font-label-caps bg-surface-variant px-2 py-1 rounded">Pending</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>

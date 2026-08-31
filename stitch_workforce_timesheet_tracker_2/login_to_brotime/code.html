@@ -1,0 +1,218 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BroTime - Sign In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#00354a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#39485a",
+                        "inverse-on-surface": "#303032",
+                        "surface-tint": "#bec6e0",
+                        "secondary-fixed": "#c4e7ff",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "on-tertiary": "#233143",
+                        "on-surface-variant": "#c6c6cd",
+                        "outline": "#909097",
+                        "on-secondary-fixed": "#001e2c",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container": "#1f1f21",
+                        "inverse-primary": "#565e74",
+                        "on-secondary-container": "#00374d",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#39393b",
+                        "on-primary-container": "#798098",
+                        "secondary-container": "#00a6e0",
+                        "inverse-surface": "#e4e2e4",
+                        "tertiary": "#b9c8de",
+                        "tertiary-container": "#081828",
+                        "tertiary-fixed": "#d4e4fa",
+                        "surface-dim": "#131315",
+                        "on-tertiary-container": "#738296",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-container-lowest": "#0e0e10",
+                        "outline-variant": "#45464d",
+                        "surface-container-low": "#1b1b1d",
+                        "tertiary-fixed-dim": "#b9c8de",
+                        "on-primary": "#283044",
+                        "surface-container-highest": "#353436",
+                        "on-background": "#e4e2e4",
+                        "on-tertiary-fixed": "#0d1c2d",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-variant": "#353436",
+                        "primary-fixed": "#dae2fd",
+                        "on-error": "#690005",
+                        "surface": "#131315",
+                        "on-surface": "#e4e2e4",
+                        "secondary": "#7bd0ff",
+                        "primary-container": "#0f172a",
+                        "primary": "#bec6e0",
+                        "background": "#131315",
+                        "on-secondary-fixed-variant": "#004c69"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-content-width": "1440px",
+                        "section-gap": "48px",
+                        "unit": "8px",
+                        "container-padding": "32px",
+                        "stack-gap": "16px",
+                        "breakpoint-tablet": "1024px",
+                        "breakpoint-mobile": "600px",
+                        "table-cell-padding": "16px 24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Hanken Grotesk", "sans-serif"],
+                        "body-md": ["Manrope", "sans-serif"],
+                        "label-caps": ["Manrope", "sans-serif"],
+                        "data-mono": ["monospace"],
+                        "body-sm": ["Manrope", "sans-serif"],
+                        "headline-md": ["Hanken Grotesk", "sans-serif"],
+                        "body-lg": ["Manrope", "sans-serif"],
+                        "headline-sm": ["Hanken Grotesk", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "data-mono": ["14px", { "lineHeight": "1.0", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex items-center justify-center p-4 selection:bg-secondary selection:text-on-secondary">
+<!-- Decorative background elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-[30%] -left-[10%] w-[70%] h-[70%] rounded-full bg-primary-container opacity-20 blur-[120px]"></div>
+<div class="absolute -bottom-[30%] -right-[10%] w-[60%] h-[60%] rounded-full bg-secondary-container opacity-10 blur-[100px]"></div>
+</div>
+<!-- Login Container -->
+<main class="w-full max-w-[440px] relative z-10">
+<!-- Brand Header -->
+<div class="text-center mb-section-gap">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-surface-container-high border border-outline-variant mb-stack-gap shadow-lg">
+<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 1;">
+                    schedule
+                </span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">BroTime</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Secure access to your professional timesheets.</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container rounded-xl border border-outline-variant p-container-padding shadow-2xl backdrop-blur-sm">
+<form action="#" class="space-y-stack-gap" method="POST">
+<!-- Email Field -->
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase mb-unit" for="email">
+                        Corporate Email
+                    </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">
+                                mail
+                            </span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface placeholder-on-surface-variant/50 focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors font-body-md text-body-md" id="email" name="email" placeholder="name@company.com" required="" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div>
+<div class="flex justify-between items-center mb-unit">
+<label class="block font-label-caps text-label-caps text-on-surface-variant uppercase" for="password">
+                            Password
+                        </label>
+<a class="font-body-sm text-body-sm text-secondary hover:text-secondary-fixed transition-colors" href="#">
+                            Forgot password?
+                        </a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">
+                                lock
+                            </span>
+</div>
+<input class="block w-full pl-10 pr-10 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface placeholder-on-surface-variant/50 focus:ring-2 focus:ring-secondary focus:border-secondary transition-colors font-body-md text-body-md" id="password" name="password" placeholder="••••••••" required="" type="password">
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">
+                                visibility_off
+                            </span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center pt-2">
+<input class="h-4 w-4 rounded border-outline-variant bg-surface-container-lowest text-secondary focus:ring-secondary focus:ring-offset-surface-container" id="remember-me" name="remember-me" type="checkbox">
+<label class="ml-2 block font-body-sm text-body-sm text-on-surface-variant" for="remember-me">
+                        Keep me signed in on this device
+                    </label>
+</div>
+<!-- Submit Button -->
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm font-body-md text-body-md font-medium text-on-secondary bg-secondary hover:bg-secondary-fixed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary focus:ring-offset-surface-container transition-all active:scale-[0.98] mt-6" type="submit">
+                    Sign In
+                </button>
+</form>
+<!-- SSO Options (Optional visual anchor) -->
+<div class="mt-8">
+<div class="relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-2 bg-surface-container text-on-surface-variant font-label-caps text-label-caps uppercase">
+                            Or continue with
+                        </span>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-4">
+<button class="flex justify-center items-center py-2 px-4 border border-outline-variant rounded-lg bg-surface-container-highest hover:bg-surface-variant transition-colors font-body-sm text-body-sm text-on-surface" type="button">
+<svg aria-hidden="true" class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12.0003 4.75C13.7703 4.75 15.3553 5.36002 16.6053 6.54998L20.0303 3.125C17.9502 1.19 15.2353 0 12.0003 0C7.31028 0 3.25527 2.69 1.28027 6.60998L5.27028 9.70498C6.21525 6.86002 8.87028 4.75 12.0003 4.75Z" fill="#EA4335"></path>
+<path d="M23.49 12.275C23.49 11.49 23.415 10.73 23.3 10H12V14.51H18.47C18.18 15.99 17.34 17.25 16.08 18.1L19.945 21.1C22.2 19.01 23.49 15.92 23.49 12.275Z" fill="#4285F4"></path>
+<path d="M5.26498 14.2949C5.02498 13.5699 4.88501 12.7999 4.88501 11.9999C4.88501 11.1999 5.01998 10.4299 5.26498 9.7049L1.275 6.60986C0.46 8.22986 0 10.0599 0 11.9999C0 13.9399 0.46 15.7699 1.28 17.3899L5.26498 14.2949Z" fill="#FBBC05"></path>
+<path d="M12.0004 24.0001C15.2404 24.0001 17.9654 22.935 19.9454 21.095L16.0804 18.095C15.0054 18.82 13.6204 19.245 12.0004 19.245C8.8704 19.245 6.21537 17.135 5.26537 14.29L1.27539 17.385C3.25539 21.31 7.3104 24.0001 12.0004 24.0001Z" fill="#34A853"></path>
+</svg>
+                        Google
+                    </button>
+<button class="flex justify-center items-center py-2 px-4 border border-outline-variant rounded-lg bg-surface-container-highest hover:bg-surface-variant transition-colors font-body-sm text-body-sm text-on-surface" type="button">
+<svg aria-hidden="true" class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+<path d="M11.4 24V12.6H0V0h11.4v11.4H24V24H11.4z" fill="#00A4EF"></path>
+<path d="M0 0h11.4v11.4H0z" fill="#F25022"></path>
+<path d="M12.6 0H24v11.4H12.6z" fill="#7FBA00"></path>
+<path d="M0 12.6h11.4V24H0z" fill="#00A4EF"></path>
+<path d="M12.6 12.6H24V24H12.6z" fill="#FFB900"></path>
+</svg>
+                        Microsoft
+                    </button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-8">© 2024 BroTime Systems. All rights reserved. <br>
+<a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a> • <a class="hover:text-secondary transition-colors" href="#">Terms of Service</a></p>
+</main>
+
+
+</body></html>

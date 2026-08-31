@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BroTime - Approval Workflow</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#7bd0ff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-tint": "#bec6e0",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-primary-container": "#798098",
+                        "on-surface-variant": "#c6c6cd",
+                        "secondary-fixed-dim": "#7bd0ff",
+                        "on-tertiary-container": "#738296",
+                        "on-tertiary": "#233143",
+                        "on-secondary-fixed-variant": "#004c69",
+                        "on-primary": "#283044",
+                        "inverse-primary": "#565e74",
+                        "surface-container": "#1f1f21",
+                        "on-secondary-container": "#00374d",
+                        "on-tertiary-fixed-variant": "#39485a",
+                        "surface-container-low": "#1b1b1d",
+                        "tertiary-fixed-dim": "#b9c8de",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#d4e4fa",
+                        "inverse-on-surface": "#303032",
+                        "outline": "#909097",
+                        "primary-fixed": "#dae2fd",
+                        "error-container": "#93000a",
+                        "primary": "#bec6e0",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#39393b",
+                        "outline-variant": "#45464d",
+                        "on-surface": "#e4e2e4",
+                        "on-secondary-fixed": "#001e2c",
+                        "tertiary-container": "#081828",
+                        "inverse-surface": "#e4e2e4",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-dim": "#131315",
+                        "surface-container-highest": "#353436",
+                        "on-secondary": "#00354a",
+                        "error": "#ffb4ab",
+                        "secondary-fixed": "#c4e7ff",
+                        "on-tertiary-fixed": "#0d1c2d",
+                        "surface-container-high": "#2a2a2b",
+                        "background": "#131315",
+                        "on-background": "#e4e2e4",
+                        "secondary-container": "#00a6e0",
+                        "primary-container": "#0f172a",
+                        "surface": "#131315",
+                        "tertiary": "#b9c8de",
+                        "surface-variant": "#353436"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "section-gap": "48px",
+                        "breakpoint-tablet": "1024px",
+                        "container-padding": "32px",
+                        "max-content-width": "1440px",
+                        "stack-gap": "16px",
+                        "breakpoint-mobile": "600px",
+                        "table-cell-padding": "16px 24px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["monospace"],
+                        "headline-sm": ["hankenGrotesk"],
+                        "body-md": ["manrope"],
+                        "body-sm": ["manrope"],
+                        "headline-md": ["hankenGrotesk"],
+                        "display-lg": ["hankenGrotesk"],
+                        "label-caps": ["manrope"],
+                        "body-lg": ["manrope"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["14px", { "lineHeight": "1.0", "fontWeight": "500" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353436; /* surface-variant */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #45464d; /* outline-variant */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container dark:bg-surface-container h-screen w-64 fixed left-0 top-0 flex flex-col py-unit px-4 z-20 border-r border-outline-variant">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-4 py-6 mb-4">
+<div class="w-10 h-10 rounded bg-primary flex items-center justify-center text-on-primary font-bold">
+                PT
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface leading-none tracking-tight">BroTime</h1>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mt-1">BroTime Management System</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-2">
+<!-- Inactive -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-body-md text-body-md">Timesheets</span>
+</a>
+<!-- Active Tab: Approvals -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed-dim font-bold bg-surface-container-high hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined icon-fill">fact_check</span>
+<span class="font-body-md text-body-md">Approvals</span>
+<span class="ml-auto bg-secondary text-on-secondary text-[10px] font-bold px-2 py-0.5 rounded-full">12</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-200 mt-auto" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+<!-- CTA -->
+<div class="mt-4 pb-4">
+<button class="w-full h-10 bg-surface-variant hover:bg-surface-container-highest text-on-surface font-body-md text-body-md font-medium rounded transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                Log Hours
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant docked full-width top-0 sticky flex justify-between items-center h-16 px-container-padding z-10">
+<!-- Left: Search -->
+<div class="flex items-center w-96 relative">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-background border border-outline-variant rounded focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant transition-all" placeholder="Search employees, projects..." type="text"/>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed-dim hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<img alt="Current user avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover cursor-pointer hover:opacity-80 transition-opacity" data-alt="A professional headshot of a corporate manager, soft studio lighting, dark background, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR8jC1vd6lRGuMe-2IjenVYS3YtVKgregQeUiVDda7bbZnXzL8p7q3Uiz0QaX2EonFQ6ENTBZoyEd7vdWy4XrYVZVvdzCU9sTclTvxVhqW5DudnVPXYjqfuDcCVyQXccAz08w6cqUuqFx2m1yyo2NKfJRB0ht8G82qpruKSDDlHvmZqxWCAExBOjiV95IyfGbeiz4t0l_Agkw-b5e5imvNCU_kXf2PyCNVhqsjLUqOTybeNQFyT19exw"/>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-container-padding overflow-hidden flex flex-col max-w-[1440px] mx-auto w-full">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-8 shrink-0">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-2">Pending Approvals</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Review and process timesheets for period ending Oct 15, 2023.</p>
+</div>
+<div class="flex gap-3">
+<button class="h-10 px-4 rounded border border-outline-variant text-on-surface hover:bg-surface-container transition-colors font-body-sm text-body-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">close</span>
+                        Reject All
+                    </button>
+<button class="h-10 px-4 rounded bg-secondary text-on-secondary hover:bg-secondary-fixed-dim transition-colors font-body-sm text-body-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Approve All (12)
+                    </button>
+</div>
+</div>
+<!-- Split View Layout -->
+<div class="flex-1 grid grid-cols-12 gap-8 min-h-0 overflow-hidden">
+<!-- Left Pane: Master List -->
+<div class="col-span-4 bg-surface rounded-lg border border-outline-variant flex flex-col overflow-hidden h-full">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low shrink-0 flex flex-col gap-3">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Requires Action (12)</span>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+<select class="w-full bg-background border border-outline-variant rounded p-2 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-all">
+<option value="">All Departments</option>
+<option value="engineering">Engineering</option>
+<option value="design">Design</option>
+<option value="marketing">Marketing</option>
+<option value="sales">Sales</option>
+</select>
+</div>
+<div class="overflow-y-auto flex-1">
+<!-- List Item 1 (Selected) -->
+<div class="p-4 border-b border-outline-variant cursor-pointer bg-surface-container-highest border-l-4 border-l-secondary transition-colors">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Employee avatar" class="w-8 h-8 rounded-full" data-alt="Small avatar portrait of an employee in a tech company, dark mode UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtopUvGfBkkUIW4teZde3L1oEbR2efexWocU71YpE3h142plPaiOvuIe7O9uo01PfnvgqHbNCPmcALcF0lDyTPvV0bl35k-9lA15GbEwlO5Tt43Oj0bfJGlwW3SouEFTK1vy6HOCNmv_JaH4yDPGDvlXlDxkDQOi1QZDxUB-pz_Npe-OSEENouK3sOqu-P4KsZoGoiSd1nIMPUSS9Km4G3_tMWg-aSHu5XLh1kuBVgmwEs4sU9jS5iAg"/>
+<div class="flex-1">
+<h4 class="font-body-md text-body-md font-medium text-on-surface leading-tight">David Chen</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Engineering</span>
+</div>
+<div class="text-right">
+<span class="font-data-mono text-data-mono text-on-surface block">42.5h</span>
+<span class="font-label-caps text-[10px] text-tertiary">Oct 9 - 15</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-secondary/10 text-secondary border border-secondary/20">Pending</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-tertiary text-tertiary">Overtime</span>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="p-4 border-b border-outline-variant cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Employee avatar" class="w-8 h-8 rounded-full" data-alt="Small avatar portrait of a female employee, dark mode UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFXoDhaxR1Rc9Thp-UouBilzJ9LIFFihIRsUGWqxB9Cmq7VE2nQSA_iONUT6bVRWJ4qOzcaL5OVSuhbZeWOfDlivQL_HavRuaP-eJsjX9noC7VfO45b7U6Tp0kLIpOsXqDRMUCJqgWn4fx3JAEIC3Tsro3rwOPb3u9j9VgCMI-LkP9AMn_l_wXL-KMX7xfiI2VdSvJu5n2EUKpVTahHPb9-16mWwCgAUNQ0Pwuuf_HC8ErOdf27A4N1A"/>
+<div class="flex-1">
+<h4 class="font-body-md text-body-md font-medium text-on-surface leading-tight">Maria Garcia</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Design</span>
+</div>
+<div class="text-right">
+<span class="font-data-mono text-data-mono text-on-surface block">40.0h</span>
+<span class="font-label-caps text-[10px] text-tertiary">Oct 9 - 15</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-secondary/10 text-secondary border border-secondary/20">Pending</span>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="p-4 border-b border-outline-variant cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Employee avatar" class="w-8 h-8 rounded-full" data-alt="Small avatar portrait of a male employee, dark mode UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAILvROikoslVgV0jMHW-aWh1aATSkPdKHZfU5HO_3FAelRfev6aL28RYD0GAXGYyrWvBl66OMeupUahaLvmrggBa1_XiWoIPsUliKJF0RNki_wQi9R2CjuUH6eY_ZAxogjLrMz98-TuvHG3iE9SaY5514hX1ObgV4IO-s6djTJMBMf67LKUyw8_gul-9H9fkTpRIFOL1V_oJlu8QNCAhaEUUBHN1_CxjswJfECWTcvaVwUMq3p90SyQA"/>
+<div class="flex-1">
+<h4 class="font-body-md text-body-md font-medium text-on-surface leading-tight">James Wilson</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Marketing</span>
+</div>
+<div class="text-right">
+<span class="font-data-mono text-data-mono text-on-surface block">38.5h</span>
+<span class="font-label-caps text-[10px] text-tertiary">Oct 9 - 15</span>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-secondary/10 text-secondary border border-secondary/20">Pending</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Pane: Details View -->
+<div class="col-span-8 bg-surface rounded-lg border border-outline-variant flex flex-col overflow-hidden h-full">
+<!-- Detail Header -->
+<div class="p-6 border-b border-outline-variant bg-surface-container-low shrink-0 flex justify-between items-start">
+<div class="flex items-center gap-4">
+<img alt="David Chen avatar" class="w-16 h-16 rounded-full border-2 border-surface" data-alt="Larger avatar portrait of David Chen, professional tech context, dark mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgxE79rGDe2yUbuzJ0h2lLpVpFmNvNETDAM5DQUe5HGj0Y6g_a5Atbc2TGKDeFzNG1mZ-xo2QmTZMMdZpEyUdNFkGNcyEGjp3rpQEVkzUvYSJWRAFKqCGVEreS_UHnWHd6OAjXKTcUbVHDkdhF_Ks1bPnk1vhzZemh-2Qum7lRW-9baKXtrh-sUMRjmF1mrSwMxIhSMkuEah1WSYdTJYfFS8wkXGFeu59nFCZzymeG32e4iJrRawTPSA"/>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">David Chen</h3>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">badge</span> Sr. Engineer
+                                    </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span> Oct 9 - 15, 2023
+                                    </span>
+</div>
+</div>
+</div>
+<div class="text-right bg-surface-container px-4 py-3 rounded border border-outline-variant">
+<span class="font-label-caps text-label-caps text-on-surface-variant block mb-1">Total Hours</span>
+<span class="font-headline-md text-headline-md font-bold text-secondary">42.5</span>
+<span class="font-body-sm text-body-sm text-tertiary ml-1">/ 40.0</span>
+</div>
+</div>
+<!-- Detail Table (Scrollable) -->
+<div class="flex-1 overflow-auto">
+<table class="w-full border-collapse">
+<thead class="sticky top-0 bg-surface-container-low z-10 border-b border-outline-variant shadow-sm">
+<tr>
+<th class="text-left font-label-caps text-label-caps text-on-surface-variant py-3 px-6 whitespace-nowrap">Date</th>
+<th class="text-left font-label-caps text-label-caps text-on-surface-variant py-3 px-6">Project Code</th>
+<th class="text-left font-label-caps text-label-caps text-on-surface-variant py-3 px-6 w-full">Task &amp; Notes</th>
+<th class="text-right font-label-caps text-label-caps text-on-surface-variant py-3 px-6">Hours</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Mon, Oct 9</td>
+<td class="py-4 px-6">
+<span class="px-2 py-1 border border-outline-variant rounded font-data-mono text-[12px] text-tertiary">PRJ-Alpha</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Database Migration Setup</p>
+<p class="font-body-sm text-[13px] text-on-surface-variant mt-1">Configured staging environment and tested rollback scripts.</p>
+</td>
+<td class="py-4 px-6 text-right font-data-mono text-data-mono text-on-surface">8.0</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Tue, Oct 10</td>
+<td class="py-4 px-6">
+<span class="px-2 py-1 border border-outline-variant rounded font-data-mono text-[12px] text-tertiary">PRJ-Alpha</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Data Transfer Execution</p>
+<p class="font-body-sm text-[13px] text-on-surface-variant mt-1">Ran main migration scripts. Encountered minor issues with legacy tables, resolved manually.</p>
+</td>
+<td class="py-4 px-6 text-right font-data-mono text-data-mono text-on-surface">9.5</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Wed, Oct 11</td>
+<td class="py-4 px-6">
+<span class="px-2 py-1 border border-outline-variant rounded font-data-mono text-[12px] text-tertiary">INT-Mtg</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Sprint Planning &amp; Standups</p>
+<p class="font-body-sm text-[13px] text-on-surface-variant mt-1"></p>
+</td>
+<td class="py-4 px-6 text-right font-data-mono text-data-mono text-on-surface">4.0</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Wed, Oct 11</td>
+<td class="py-4 px-6">
+<span class="px-2 py-1 border border-outline-variant rounded font-data-mono text-[12px] text-tertiary">PRJ-Beta</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">API Endpoint Design</p>
+<p class="font-body-sm text-[13px] text-on-surface-variant mt-1">Drafted swagger docs for new user authentication flow.</p>
+</td>
+<td class="py-4 px-6 text-right font-data-mono text-data-mono text-on-surface">4.0</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Thu, Oct 12</td>
+<td class="py-4 px-6">
+<span class="px-2 py-1 border border-outline-variant rounded font-data-mono text-[12px] text-tertiary">PRJ-Beta</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">API Implementation</p>
+<p class="font-body-sm text-[13px] text-on-surface-variant mt-1">Built core logic for auth endpoints. Unit tests pending.</p>
+</td>
+<td class="py-4 px-6 text-right font-data-mono text-data-mono text-on-surface">8.0</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface whitespace-nowrap">Fri, Oct 13</td>
+<td class="py-4 px-6">
+<span class="px-2 py-1 border border-outline-variant rounded font-data-mono text-[12px] text-tertiary">PRJ-Beta</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Testing &amp; Bug Fixes</p>
+<p class="font-body-sm text-[13px] text-on-surface-variant mt-1">Completed unit tests. Fixed edge case in token validation.</p>
+</td>
+<td class="py-4 px-6 text-right font-data-mono text-data-mono text-on-surface">9.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Attached Documents -->
+<div class="p-6 border-t border-outline-variant bg-surface-container-lowest shrink-0">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-3">Attached Documents</h4>
+<div class="flex gap-4">
+<a class="flex items-center gap-3 p-3 rounded border border-outline-variant hover:bg-surface-container-high transition-colors text-on-surface" href="#">
+<span class="material-symbols-outlined text-secondary text-[24px]">description</span>
+<div>
+<span class="font-body-sm text-body-sm block font-medium">overtime_approval.pdf</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">1.2 MB</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Action Area (Sticky Bottom) -->
+<div class="p-6 border-t border-outline-variant bg-surface-container-low shrink-0">
+<div class="flex flex-col gap-4">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2" for="manager-comment">Feedback Message to Employee <span class="text-error">*</span> (Mandatory for Rejection)</label>
+<textarea class="w-full bg-background border border-error/50 rounded p-3 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-error focus:border-transparent placeholder-on-surface-variant transition-all resize-none" id="manager-comment" placeholder="Provide specific feedback on why the timesheet is being rejected..." required="" rows="3"></textarea>
+</div>
+<div class="flex justify-end gap-3 items-center mt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant mr-auto">Timesheet requires action.</span>
+<button class="h-10 px-6 rounded border border-error text-error hover:bg-error-container hover:text-on-error-container transition-colors font-body-sm text-body-sm font-medium">
+                                    Reject
+                                </button>
+<button class="h-10 px-6 rounded bg-secondary text-on-secondary hover:bg-secondary-fixed-dim transition-colors font-body-sm text-body-sm font-medium shadow-[0_0_12px_rgba(0,0,0,0.4)]">
+                                    Approve Timesheet
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
