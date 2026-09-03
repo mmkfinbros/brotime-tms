@@ -194,6 +194,19 @@ h1, h2, h3, h4, .font-heading {
   box-shadow: 0 0 0 2px rgba(38, 201, 203, 0.25);
 }
 
+/* Icon padding overrides to guarantee icons and placeholder/value text never overlap */
+.form-input.pl-10, input.pl-10 {
+  padding-left: 2.75rem !important;
+}
+
+.form-input.pl-9, input.pl-9 {
+  padding-left: 2.35rem !important;
+}
+
+.form-input.pr-10, input.pr-10 {
+  padding-right: 2.75rem !important;
+}
+
 .form-label {
   display: block;
   font-size: 0.75rem;
